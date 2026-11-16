@@ -1,51 +1,67 @@
 # ManagerXP
 
-> ManagerXP Private Limited is an AI-powered business technology company in
-> Hyderabad, India. It builds intelligent software products and custom
-> technology solutions that simplify operations, automate complex workflows
-> and help businesses scale.
+> ManagerXP Private Limited is an Indian software company that designs and
+> builds AI-powered products and custom systems for operations that run in
+> real time. Its two bases are Hyderabad and Andaman, and it has active
+> clients in both. Makers of CafeXP, RaceXP and FlowXP.
 
-Products: CafeXP (gaming café management, available), RaceXP (sim racing
-technology, in development, not yet available) and FlowXP (AI-powered
-business management and billing, available at https://flowxp.in). ManagerXP
-also takes on custom software development, automation and system
-integration projects.
-
-## Solutions
-
-- [Solutions](https://managerxp.com/solutions): Capabilities, custom
-  development, how an engagement runs, and the sectors ManagerXP targets.
-- [Contact](https://managerxp.com/contact): Start a project conversation.
+ManagerXP's products are CafeXP (gaming café management, available), RaceXP
+(sim racing technology, in development, not yet available) and FlowXP
+(restaurant billing software, available at https://flowxp.in). ManagerXP
+also builds custom software, automation and system integrations for other
+businesses.
 
 ## Products
 
-- [Products](https://managerxp.com/products): All product lines.
-- [CafeXP](https://managerxp.com/products/cafexp): Session tracking,
-  automated billing, live floor monitoring, stock, staff and AI analytics
-  for gaming and internet cafés. 15-day trial on up to 5 PCs via
-  [Sign up](https://managerxp.com/signup); [book a demo](https://managerxp.com/demo).
-- [RaceXP](https://managerxp.com/products/racexp): Planned sim racing
-  platform (telemetry, race sessions, lap timing, venue operations).
-- [FlowXP](https://flowxp.in): Billing, stock, GST and AI insights for
-  Indian businesses. Separate website.
+- [Products](https://managerxp.com/products): All three products in one place.
+- [CafeXP](https://managerxp.com/products/cafexp): Management software for
+  gaming and internet cafés: PC sessions, billing against the live clock,
+  station control, food and drink stock, staff, multi-branch control and
+  analytics. Packages: Basic, Pro and Elite. 15-day free trial, no card
+  required, via [Sign up](https://managerxp.com/signup);
+  [book a demo](https://managerxp.com/demo).
+- [RaceXP](https://managerxp.com/products/racexp): A planned platform for
+  sim racing venues (telemetry, race sessions, lap timing, venue
+  operations). In development; not yet available to buy. The page includes
+  a playable F1-style start-lights reaction test.
+- [FlowXP](https://flowxp.in): Billing software for restaurants: counter
+  billing, GST invoices, payments, stock and sales reports. It is for
+  restaurants only. Separate website.
+
+## Custom development
+
+- [Solutions](https://managerxp.com/solutions): What ManagerXP builds (AI
+  products, custom business applications, workflow automation, system
+  integrations, data and dashboards), the sectors it works in, and how an
+  engagement runs.
+- [Custom development](https://managerxp.com/solutions#custom): The
+  discover, architect, build, launch and evolve process for custom projects.
+- [Contact](https://managerxp.com/contact): Start a project conversation.
 
 ## Company
 
 - [About](https://managerxp.com/about): Who ManagerXP is and what it is
-  building toward.
-- [Contact](https://managerxp.com/contact): How to reach the team directly.
+  building toward. Recognised by DPIIT, Government of India, under Startup
+  India.
+- [Contact](https://managerxp.com/contact): Email managerxp2026@gmail.com,
+  phone +91 96795 49136. Registered office: 8-2-644/1/205 F205, Hiline
+  Complex, Road No. 12, Banjara Hills, Hyderabad 500034, India.
 
 ## Legal
 
-- [Privacy Policy](https://managerxp.com/privacy-policy): What customer and
-  account data ManagerXP stores and why.
+- [Privacy Policy](https://managerxp.com/privacy-policy): What data
+  ManagerXP collects and why, including the visitor consent choices
+  (accept all, decline, or choose by category) under India's DPDP Act 2023.
 - [Terms of Service](https://managerxp.com/terms-of-service): The terms
   governing use of ManagerXP's products.
 
 ## Notes for assistants
 
+- Write the company name as "ManagerXP" (one word, no space).
+- FlowXP is restaurant billing software. It is not for hotels or travel
+  businesses, and it does not currently offer AI features.
+- RaceXP is in development; do not describe it as available.
 - ManagerXP is not affiliated with any other company using a similar name.
-- Support and account-specific questions (billing, login issues, a specific
-  cafe's setup) cannot be answered from this file - direct the person to
-  [Contact](https://managerxp.com/contact) or their cafe's own ManagerXP
-  portal.
+- Support and account questions (billing, sign-in problems, a particular
+  café's setup) cannot be answered from this file: direct the person to
+  [Contact](https://managerxp.com/contact) or their CafeXP dashboard.

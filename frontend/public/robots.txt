@@ -1,14 +1,22 @@
+# ManagerXP: public marketing pages are open to all crawlers, including AI
+# assistants (see /llms.txt). Sign-in, account, dashboard and one-off link
+# pages are kept out of search. (No "Allow: /" line: everything not listed
+# is allowed by default, and crawlers that read rules in order would let an
+# early "Allow: /" override every Disallow below it.)
 User-agent: *
-Allow: /
 Disallow: /dashboard
 Disallow: /admin
-Disallow: /store
-Disallow: /store-login
 Disallow: /portal
+Disallow: /store
+Disallow: /login
+Disallow: /cafexp-login
+Disallow: /gamingxp-login
+Disallow: /forgot-password
+Disallow: /accept-invite
+Disallow: /add-cafe
+Disallow: /start-trial
+Disallow: /auth/
 Disallow: /pay/
 Disallow: /book/
-Disallow: /accept-invite
-Disallow: /forgot-password
-Disallow: /auth/google
 
 Sitemap: https://managerxp.com/sitemap.xml
