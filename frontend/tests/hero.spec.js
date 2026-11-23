@@ -24,7 +24,7 @@ test('desktop nav stays on one line', async ({ page }) => {
   }
 });
 
-test('phones and reduced motion never download the 3D scene', async ({ browser }, info) => {
+test('reduced motion never downloads the 3D scene', async ({ browser }, info) => {
   const device = info.project.use;
   for (const reducedMotion of ['no-preference', 'reduce']) {
     const ctx = await browser.newContext({ ...device, reducedMotion });
@@ -36,8 +36,7 @@ test('phones and reduced motion never download the 3D scene', async ({ browser }
     await page.goto('/');
     await expect(page.locator('h1')).toBeVisible();
     await page.waitForTimeout(2500);
-    const phone = page.viewportSize().width < 1024;
-    if (phone || reducedMotion === 'reduce') {
+    if (reducedMotion === 'reduce') {
       expect(sceneRequests, `3D downloaded (${reducedMotion})`).toEqual([]);
       await expect(page.locator('main canvas')).toHaveCount(0);
     }

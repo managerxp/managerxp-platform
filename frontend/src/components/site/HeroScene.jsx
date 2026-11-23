@@ -10,7 +10,6 @@ import poster from '../../assets/hero/network-poster.webp';
  * devices the scene's frame-time watchdog finds too slow.
  */
 const canRunScene = () => {
-  if (!window.matchMedia('(min-width: 1024px)').matches) return false;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   if (navigator.connection?.saveData) return false;
   if ((navigator.hardwareConcurrency || 8) <= 2 || (navigator.deviceMemory || 8) <= 2) return false;
