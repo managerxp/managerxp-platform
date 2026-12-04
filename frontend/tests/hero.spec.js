@@ -45,7 +45,7 @@ test('product console: tabs switch, reduced motion holds still', async ({ browse
     if (await decline.isVisible()) await decline.click();
     await tabs.nth(1).click();
     await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
-    await expect(page.getByRole('tabpanel')).toContainText('Stock forecast');
+    await expect(page.getByRole('tabpanel')).toContainText('tells you what to do next');
     await expect(page.getByText('Sample data, for illustration.')).toBeVisible();
     expect(errors).toEqual([]);
     await ctx.close();
