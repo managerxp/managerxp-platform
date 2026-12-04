@@ -28,6 +28,21 @@
       "port": 4173
     },
     {
+      "name": "frontend-preview-4190",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "frontend",
+        "run",
+        "preview",
+        "--",
+        "--port",
+        "4190",
+        "--strictPort"
+      ],
+      "port": 4190
+    },
+    {
       "name": "backend-api",
       "runtimeExecutable": "npm",
       "runtimeArgs": [

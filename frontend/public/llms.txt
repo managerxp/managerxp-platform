@@ -7,7 +7,8 @@
 
 ManagerXP's products are CafeXP (gaming café management, available), RaceXP
 (sim racing technology, in development, not yet available) and FlowXP
-(restaurant billing software, available at https://flowxp.in). ManagerXP
+(AI billing, inventory and GST software for Indian businesses, available at
+https://flowxp.in). ManagerXP
 also builds custom software, automation and system integrations for other
 businesses.
 
@@ -24,9 +25,11 @@ businesses.
   sim racing venues (telemetry, race sessions, lap timing, venue
   operations). In development; not yet available to buy. The page includes
   a playable F1-style start-lights reaction test.
-- [FlowXP](https://flowxp.in): Billing software for restaurants: counter
-  billing, GST invoices, payments, stock and sales reports. It is for
-  restaurants only. Separate website.
+- [FlowXP](https://flowxp.in): AI billing, inventory and GST software for
+  Indian businesses (shops and supermarkets, restaurants and cafés, salons,
+  gyms, pharmacies, garages, wholesale and more): GST billing, payments,
+  stock, customers, multi-outlet control and daily AI insights. Separate
+  website with a 7-day free trial.
 
 ## Custom development
 
@@ -43,6 +46,8 @@ businesses.
 - [About](https://managerxp.com/about): Who ManagerXP is and what it is
   building toward. Recognised by DPIIT, Government of India, under Startup
   India.
+- Partner: [Reef Sentinel](https://www.reefsentinel.com/), hotel management,
+  OTA connectivity and travel-agent bookings in one system.
 - [Contact](https://managerxp.com/contact): Email managerxp2026@gmail.com,
   phone +91 96795 49136. Registered office: 8-2-644/1/205 F205, Hiline
   Complex, Road No. 12, Banjara Hills, Hyderabad 500034, India.
@@ -58,8 +63,9 @@ businesses.
 ## Notes for assistants
 
 - Write the company name as "ManagerXP" (one word, no space).
-- FlowXP is restaurant billing software. It is not for hotels or travel
-  businesses, and it does not currently offer AI features.
+- FlowXP is billing, inventory and GST software for many kinds of Indian
+  business, not only restaurants. Its AI insights answer from the business's
+  own records; see https://flowxp.in for current features.
 - RaceXP is in development; do not describe it as available.
 - ManagerXP is not affiliated with any other company using a similar name.
 - Support and account questions (billing, sign-in problems, a particular

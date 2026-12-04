@@ -24,24 +24,29 @@ test('desktop nav stays on one line', async ({ page }) => {
   }
 });
 
-test('reduced motion never downloads the 3D scene', async ({ browser }, info) => {
+test('product console: tabs switch, reduced motion holds still', async ({ browser }, info) => {
   const device = info.project.use;
   for (const reducedMotion of ['no-preference', 'reduce']) {
     const ctx = await browser.newContext({ ...device, reducedMotion });
     const page = await ctx.newPage();
     const errors = [];
-    const sceneRequests = [];
     page.on('pageerror', (e) => errors.push(e.message));
-    page.on('request', (r) => /heroScene|scene3d|node_modules\/\.vite\/deps\/three/.test(r.url()) && sceneRequests.push(r.url()));
     await page.goto('/');
-    await expect(page.locator('h1')).toBeVisible();
-    await page.waitForTimeout(2500);
+    const tabs = page.getByRole('tab');
+    await expect(tabs).toHaveCount(3);
+    // Reduced motion: no auto-advance, so the first tab stays selected.
     if (reducedMotion === 'reduce') {
-      expect(sceneRequests, `3D downloaded (${reducedMotion})`).toEqual([]);
-      await expect(page.locator('main canvas')).toHaveCount(0);
+      await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
+      await page.waitForTimeout(1500);
+      await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
     }
-    // The still poster is always there to show.
-    await expect(page.locator('main section img[src*="network-poster"]')).toHaveCount(1);
+    // The consent panel can cover the console on phones; answer it first.
+    const decline = page.getByRole('button', { name: 'Decline' });
+    if (await decline.isVisible()) await decline.click();
+    await tabs.nth(1).click();
+    await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByRole('tabpanel')).toContainText('Stock forecast');
+    await expect(page.getByText('Sample data, for illustration.')).toBeVisible();
     expect(errors).toEqual([]);
     await ctx.close();
   }

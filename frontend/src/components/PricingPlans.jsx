@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion as Motion } from 'framer-motion';
-import { Check, Minus, ArrowRight, Sparkles } from 'lucide-react';
+import { Check, Minus, ArrowRight } from 'lucide-react';
 import Reveal from './Reveal';
 import { SPRING, EASE_MOTION } from '../lib/motion';
 
@@ -126,8 +126,7 @@ const PricingPlans = () => {
                               : 'border-white/10 bg-white/[0.02] hover:border-white/25'}`}
               >
                 {plan.recommended && (
-                  <span className="absolute -top-3 left-6 inline-flex items-center gap-1.5 rounded-full border border-red-500/40 bg-black px-2.5 py-1 text-[12px] font-mono uppercase tracking-wider text-red-400">
-                    <Sparkles className="w-3 h-3" aria-hidden="true" />
+                  <span className="absolute -top-3 left-6 inline-flex items-center bg-signal-deep px-2.5 py-1 text-[13px] font-semibold text-white">
                     Recommended
                   </span>
                 )}
@@ -150,7 +149,7 @@ const PricingPlans = () => {
 
                 {/* Pricing is not defined in the project, so this routes to sales. */}
                 <span
-                  className={`mt-6 inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300
+                  className={`mt-6 inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold transition-colors duration-300
                               ${isSelected
                                 ? 'bg-signal-deep text-white border border-white/10'
                                 : 'bg-white/[0.05] text-neutral-200 border border-white/10 group-hover:bg-white/[0.08]'}`}
