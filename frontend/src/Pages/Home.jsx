@@ -7,9 +7,7 @@ import Seo from '../components/site/Seo';
 import ProductRows from '../components/site/ProductRows';
 import HeroConsole from '../components/site/HeroConsole';
 import CommandCenter from '../components/CommandCenter';
-import flowBilling from '../assets/flowxp/billing.webp';
-import flowForecast from '../assets/flowxp/forecast.webp';
-import flowProfit from '../assets/flowxp/profit.webp';
+import FlowPanels from '../components/site/FlowPanels';
 import reefSentinel from '../assets/partners/reef-sentinel.webp';
 import { industries } from '../lib/company';
 
@@ -20,11 +18,6 @@ import { industries } from '../lib/company';
  */
 
 const build = ['AI products', 'custom software', 'automation', 'integrations', 'data and dashboards', 'digital products'];
-const flowScreens = [
-  { src: flowBilling, name: 'Billing', note: 'Scan or search, GST worked out, cash, UPI or card.', alt: 'FlowXP billing screen in dark mode: a restaurant bill with GST worked out and payment options.' },
-  { src: flowForecast, name: 'Stock forecast', note: 'What will run short, and what to order from whom.', alt: 'FlowXP forecast screen: items to order now and soon, with suggested purchases per supplier.' },
-  { src: flowProfit, name: 'Profit', note: 'What sales actually leave after food cost, fees and expenses.', alt: 'FlowXP profitability screen: revenue, food cost, margin and daily revenue.' },
-];
 
 const Dot = () => <span className="text-signal">.</span>;
 
@@ -124,20 +117,15 @@ const Home = () => {
             <CommandCenter />
           </div>
 
-          {/* FlowXP: its real screens, from its demo business. */}
+          {/* FlowXP: billing that tells you what to do next. */}
           <div className="mt-20 grid gap-6 border-t border-sheet/15 pt-10 md:grid-cols-12 md:items-end">
-            <h3 className="poster-h text-[clamp(1.75rem,3vw,2.75rem)] md:col-span-7">FlowXP, as it runs today<Dot /></h3>
+            <h3 className="poster-h text-[clamp(1.75rem,3vw,2.75rem)] md:col-span-7">FlowXP: billing that tells you what to do next<Dot /></h3>
             <p className="max-w-[42ch] text-lg leading-snug text-sheet/70 md:col-span-5">
-              Billing, stock and GST for shops, restaurants, salons, pharmacies and more. Real screens from its demo business, <a href="https://flowxp.in" target="_blank" rel="noreferrer" className="link-quiet text-sheet">flowxp.in</a>.
+              Bills, stock and GST in one place for shops, restaurants, salons, pharmacies and more. Sample data; the real thing is at <a href="https://flowxp.in" target="_blank" rel="noreferrer" className="link-quiet text-sheet">flowxp.in</a>.
             </p>
           </div>
-          <div className="mt-8 grid gap-6 md:grid-cols-3">
-            {flowScreens.map((s) => (
-              <figure key={s.name}>
-                <img src={s.src} alt={s.alt} width="1400" height="875" loading="lazy" decoding="async" className="aspect-[16/10] w-full border border-sheet/15 bg-carbon object-cover object-left-top" />
-                <figcaption className="mt-3 text-base"><span className="font-semibold">{s.name}.</span> <span className="text-sheet/70">{s.note}</span></figcaption>
-              </figure>
-            ))}
+          <div className="mt-8">
+            <FlowPanels />
           </div>
         </div>
       </section>

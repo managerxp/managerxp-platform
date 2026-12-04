@@ -1,12 +1,9 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
-import flowBilling from '../../assets/flowxp/billing.webp';
-import flowForecast from '../../assets/flowxp/forecast.webp';
-import flowProfit from '../../assets/flowxp/profit.webp';
 
 /*
  * The homepage hero's product console: CafeXP, FlowXP and RaceXP screens
- * on sample data (FlowXP shows its real screens from its demo business).
+ * on sample data.
  * The tabs advance on their own until the visitor touches them. Reduced
  * motion gets still screens and no auto-advance.
  */
@@ -98,42 +95,58 @@ const CafeScreen = () => {
 
 /* -------------------------------------------------------------- FlowXP -- */
 
-// Real FlowXP screens from its demo business, not mock-ups.
-const FLOW_SCREENS = [
-  { src: flowBilling, name: 'Billing', alt: 'FlowXP billing screen in dark mode: a restaurant bill with GST worked out and payment options.' },
-  { src: flowForecast, name: 'Stock forecast', alt: 'FlowXP forecast: items to order now and soon, with suggested purchases from each supplier.' },
-  { src: flowProfit, name: 'Profit', alt: 'FlowXP profitability: revenue, food cost, margin and where each rupee goes, with daily revenue.' },
+// FlowXP's point: make the bill, then it tells you what to do next. A bill
+// fills in line by line and gets paid; beside it, the daily note cycles.
+// The note lines are FlowXP's own demo-business examples (flowxp.in).
+const BILL = [['Milk 1L', 68], ['Bread', 45], ['Basmati rice 5kg', 520], ['Detergent 1kg', 189]];
+const NOTE = [
+  ['What happened', 'Sales are up 16.6% on the last 30 days.'],
+  ['Needs a look', "One cashier's discounts are 2.9% of sales. Everyone else gives 0.2%."],
+  ['Suggested', '10 items are at their reorder point. Order before the weekend.'],
 ];
 
 const FlowScreen = () => {
   const t = useTick();
-  const k = Math.floor(t / 3) % FLOW_SCREENS.length;
+  const step = reduced() ? 6 : t % 8; // 0-3 lines arrive, 4-7 paid
+  const lines = BILL.slice(0, Math.min(BILL.length, step + 1));
+  const total = lines.reduce((s, [, p]) => s + p, 0);
+  const paid = step >= 5;
+  const k = reduced() ? 0 : Math.floor(t / 3) % NOTE.length;
+  const payRef = useRef(null);
+  useFlash(payRef, paid);
+
   return (
     <div className="flex h-full flex-col">
-      <div className="relative aspect-[16/10] w-full overflow-hidden border border-sheet/15 bg-carbon">
-        {FLOW_SCREENS.map((s, i) => (
-          <img
-            key={s.name}
-            src={s.src}
-            alt={i === k ? s.alt : ''}
-            aria-hidden={i === k ? undefined : 'true'}
-            width="1400"
-            height="875"
-            loading="lazy"
-            decoding="async"
-            className={`absolute inset-0 h-full w-full object-cover object-left-top transition-opacity duration-700 ${i === k ? 'opacity-100' : 'opacity-0'}`}
-          />
-        ))}
+      <p className="poster-h text-[clamp(1.5rem,2.3vw,2rem)]">Billing that tells you what to do next<span className="text-signal">.</span></p>
+      <div className="mt-5 grid gap-6 sm:grid-cols-2">
+        <div>
+          <p className="flex justify-between text-sm text-sheet/60"><span>Bill 1042</span><span>Counter 1</span></p>
+          <ul className="mt-2 border-t border-sheet/15 text-base">
+            {lines.map(([name, p]) => (
+              <li key={name} className="flex justify-between border-b border-sheet/15 py-1.5"><span>{name}</span><span className="tabular-nums">{inr(p)}</span></li>
+            ))}
+          </ul>
+          <div className="mt-3 flex flex-wrap items-baseline justify-between gap-x-4">
+            <span className="text-sm text-sheet/60">Total, GST included</span>
+            <span className="text-2xl font-semibold">{inr(total)}</span>
+          </div>
+          <p ref={payRef} className={`mt-2 px-2 py-1 text-sm ${paid ? 'text-sheet' : 'text-sheet/40'}`}>{paid ? 'Paid by UPI. Stock and GST updated.' : 'Adding items'}</p>
+        </div>
+        <div>
+          <p className="text-sm text-sheet/60">Today's note</p>
+          <ul className="mt-2 border-t border-sheet/15">
+            {NOTE.map(([head, body], i) => (
+              <li key={head} className={`border-b border-sheet/15 py-2 transition-colors duration-500 ${i === k ? 'text-sheet' : 'hidden text-sheet/35 sm:block'}`}>
+                <p className="flex items-center gap-2 text-sm font-semibold">
+                  <span aria-hidden="true" className={`inline-block h-2 w-2 ${i === k ? 'bg-signal' : 'bg-sheet/25'}`} />{head}
+                </p>
+                <p className="mt-1 text-sm leading-snug">{body}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
-      <p className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm">
-        {FLOW_SCREENS.map((s, i) => (
-          <span key={s.name} className={i === k ? 'text-sheet' : 'text-sheet/40'}>
-            {i === k && <span aria-hidden="true" className="mr-2 inline-block h-2 w-2 bg-signal align-middle" />}
-            {s.name}
-          </span>
-        ))}
-      </p>
-      <p className="mt-auto pt-3 text-sm text-sheet/60">For shops, restaurants, salons, pharmacies and more. <a href="https://flowxp.in" target="_blank" rel="noreferrer" className="link-quiet text-sheet">flowxp.in</a></p>
+      <p className="mt-auto pt-4 text-sm text-sheet/60">For shops, restaurants, salons, pharmacies and more. <a href="https://flowxp.in" target="_blank" rel="noreferrer" className="link-quiet text-sheet">flowxp.in</a></p>
     </div>
   );
 };
