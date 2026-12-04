@@ -1,4 +1,19 @@
+/* Hallmark · shape: kept order, recomposed · genre: editorial · theme: Grid (by request), printed in the brand palette · redesign: full
+ * hero: product console · nav: kept · footer: kept · imagery: the products, built live · signature: CafeXP, FlowXP and RaceXP running live in a black field beside the headline
+ * axes: light/grotesk-sans/neutral · posture: brand (sheet, carbon, one red) · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V3 · weakest: V, the palette stays the user's black, white and red, so Grid's ultramarine field is carbon */
+/* Hallmark · waive 22 · .dash and .tone-dark neutral scales · the dashboards' black-and-white theme is zero-chroma by the user's own brief */
 @import "tailwindcss";
+
+/* HeroUI v3, selectively: the prelude its component CSS needs and the button
+   only. No base reset, so it cannot restyle the rest of the site. Its theme
+   tokens are re-pointed to the brand palette at the end of this file, so its
+   default blue can never show. */
+@import "@heroui/styles/utilities";
+@import "@heroui/styles/variants";
+@import "@heroui/styles/themes/shared/theme.css";
+@import "@heroui/styles/themes/default/variables.css" layer(theme);
+@import "@heroui/styles/components/button.css" layer(components);
 
 /*
  * Type tokens ----------------------------------------------------------
@@ -37,6 +52,8 @@
      buttons use this slightly deeper red (4.99:1) and press darker still. */
   --color-signal-deep: #d42d28;
   --color-signal-press: #b8241f;
+  /* Red for small text that turns red on hover, on the light sheet (AA). */
+  --color-signal-text: #c8271f;
 }
 
 /* Poster type: the whole marketing surface sets in Schibsted Grotesk. */
@@ -54,21 +71,21 @@
    the bar, the products dropdown, the account menu and the mobile sheet. An
    earlier version inverted only the bar's text, which also turned the text
    in the still-light dropdown white on white. */
-.nav-dark { background-color: var(--color-carbon) !important; border-color: rgb(242 242 242 / 0.12) !important; color: var(--color-sheet); }
-.nav-dark .bg-sheet { background-color: var(--color-carbon); }
+.nav-dark { background-color: var(--color-carbon) !important; border-color: color-mix(in oklab, var(--color-sheet) 12%, transparent) !important; color: var(--color-sheet); }
+.nav-dark .bg-sheet { background-color: var(--color-carbon); color: var(--color-sheet); }
 .nav-dark .text-carbon { color: var(--color-sheet); }
-.nav-dark .text-carbon\/70 { color: rgb(242 242 242 / 0.7); }
-.nav-dark .text-carbon\/75 { color: rgb(242 242 242 / 0.75); }
-.nav-dark .text-graphite { color: rgb(242 242 242 / 0.62); }
+.nav-dark .text-carbon\/70 { color: color-mix(in oklab, var(--color-sheet) 70%, transparent); }
+.nav-dark .text-carbon\/75 { color: color-mix(in oklab, var(--color-sheet) 75%, transparent); }
+.nav-dark .text-graphite { color: color-mix(in oklab, var(--color-sheet) 62%, transparent); }
 .nav-dark .hover\:text-carbon:hover { color: var(--color-sheet); }
-.nav-dark .border-carbon { border-color: rgb(242 242 242 / 0.3); }
-.nav-dark .border-carbon\/15 { border-color: rgb(242 242 242 / 0.14); }
+.nav-dark .border-carbon { border-color: color-mix(in oklab, var(--color-sheet) 30%, transparent); }
+.nav-dark .border-carbon\/15 { border-color: color-mix(in oklab, var(--color-sheet) 14%, transparent); }
 .nav-dark .hover\:bg-carbon\/5:hover,
-.nav-dark .focus-visible\:bg-carbon\/5:focus-visible { background-color: rgb(242 242 242 / 0.07); }
+.nav-dark .focus-visible\:bg-carbon\/5:focus-visible { background-color: color-mix(in oklab, var(--color-sheet) 7%, transparent); }
 .nav-dark .bg-carbon { background-color: var(--color-sheet); }
 .nav-dark .text-sheet { color: var(--color-carbon); }
 .nav-dark .btn-primary { background: var(--color-sheet); color: var(--color-carbon); }
-.nav-dark .btn-primary:hover { background: var(--color-signal-deep); color: #fff; }
+.nav-dark .btn-primary:hover { background: var(--color-signal-deep); color: var(--color-sheet); }
 .nav-dark .btn-secondary { border-color: var(--color-sheet); color: var(--color-sheet); }
 .nav-dark .btn-secondary:hover { background: var(--color-sheet); color: var(--color-carbon); }
 
@@ -78,19 +95,19 @@
 .consent-outline {
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 3.25rem; padding: 0 1.5rem;
-  border: 1.5px solid rgb(242 242 242 / 0.7); color: var(--color-sheet);
+  border: 1.5px solid color-mix(in oklab, var(--color-sheet) 70%, transparent); color: var(--color-sheet);
   font-family: var(--font-display); font-weight: 650; font-size: 1rem;
   transition: background-color 160ms, color 160ms;
 }
 .consent-outline:hover { background: var(--color-sheet); color: var(--color-carbon); }
 .consent-switch {
   appearance: none; position: relative; width: 2.75rem; height: 1.5rem;
-  border-radius: 999px; background: rgb(255 255 255 / 0.18); cursor: pointer;
+  border-radius: 999px; background: color-mix(in oklab, var(--color-sheet) 18%, transparent); cursor: pointer;
   transition: background-color 160ms;
 }
 .consent-switch::after {
   content: ''; position: absolute; top: 0.1875rem; left: 0.1875rem;
-  width: 1.125rem; height: 1.125rem; border-radius: 999px; background: #fff;
+  width: 1.125rem; height: 1.125rem; border-radius: 999px; background: var(--color-sheet);
   transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 .consent-switch:checked { background: var(--color-signal); }
@@ -100,7 +117,7 @@
 /* Browser surfaces carry the palette too. */
 ::selection {
   background: var(--color-signal-deep);
-  color: #fff;
+  color: var(--color-sheet);
 }
 html {
   caret-color: var(--color-signal);
@@ -124,12 +141,12 @@ html {
     transition: background-color 160ms, color 160ms, border-color 160ms;
   }
   .btn-primary { background: var(--color-carbon); color: var(--color-sheet); }
-  .btn-primary:hover { background: var(--color-signal-deep); color: #fff; }
+  .btn-primary:hover { background: var(--color-signal-deep); color: var(--color-sheet); }
   .btn-secondary { border: 1.5px solid var(--color-carbon); color: var(--color-carbon); }
   .btn-secondary:hover { background: var(--color-carbon); color: var(--color-sheet); }
   /* For black bands. */
   .btn-light { background: var(--color-sheet); color: var(--color-carbon); }
-  .btn-light:hover { background: var(--color-signal-deep); color: #fff; }
+  .btn-light:hover { background: var(--color-signal-deep); color: var(--color-sheet); }
   .btn-primary svg, .btn-secondary svg, .btn-light svg,
   .link-arrow svg { transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1); }
   .btn-primary:hover svg, .btn-secondary:hover svg, .btn-light:hover svg,
@@ -185,23 +202,23 @@ html {
  */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(140, 140, 140, 0.45) transparent;
+  scrollbar-color: color-mix(in oklab, var(--color-graphite) 45%, transparent) transparent;
 }
 *::-webkit-scrollbar {
   width: 10px;
   height: 10px;
 }
 *::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.03);
+  background: color-mix(in oklab, var(--color-sheet) 3%, transparent);
 }
 *::-webkit-scrollbar-thumb {
-  background: rgba(140, 140, 140, 0.4);
+  background: color-mix(in oklab, var(--color-graphite) 40%, transparent);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 *::-webkit-scrollbar-thumb:hover {
-  background: rgba(140, 140, 140, 0.65);
+  background: color-mix(in oklab, var(--color-graphite) 65%, transparent);
   background-clip: padding-box;
 }
 
@@ -219,7 +236,7 @@ html {
 
 html {
   scroll-behavior: smooth;
-  background-color: #000;
+  background-color: var(--color-carbon);
 }
 
 /* Guards against a stray wide child causing sideways scroll on mobile.
@@ -316,8 +333,8 @@ html {
   }
 
   select option {
-    background-color: #171717;
-    color: #fff;
+    background-color: var(--color-carbon);
+    color: var(--color-sheet);
   }
 }
 
@@ -335,74 +352,137 @@ html {
  * Both modes also tune the mid greys so muted text clears 4.5:1, and set
  * corners nearly square to match the website.
  * --------------------------------------------------------------------- */
+/* Token block for the dashboards' two modes and the dark product pages:
+   the raw values live here; the theme blocks below only point at them. */
+:root {
+  --dash-dark-neutral-500: oklch(64% 0 0);
+  --dash-dark-neutral-600: oklch(60% 0 0);
+  --dash-dark-neutral-950: oklch(16.5% 0 0);
+  --dash-light-white: #0e0e0e;
+  --dash-light-black: #f4f4f4;
+  --dash-light-neutral-50: oklch(14.5% 0 0);
+  --dash-light-neutral-100: oklch(20.5% 0 0);
+  --dash-light-neutral-200: oklch(26.9% 0 0);
+  --dash-light-neutral-300: oklch(32% 0 0);
+  --dash-light-neutral-400: oklch(42% 0 0);
+  --dash-light-neutral-500: oklch(49% 0 0);
+  --dash-light-neutral-600: oklch(54% 0 0);
+  --dash-light-neutral-700: oklch(80% 0 0);
+  --dash-light-neutral-800: oklch(88% 0 0);
+  --dash-light-neutral-900: oklch(94% 0 0);
+  --dash-light-neutral-950: #fcfcfc;
+  --dash-light-red-50: oklch(25.8% 0.092 26.042);
+  --dash-light-red-100: oklch(39.6% 0.141 25.723);
+  --dash-light-red-200: oklch(44.4% 0.177 26.899);
+  --dash-light-red-300: oklch(50.5% 0.213 27.518);
+  --dash-light-red-400: oklch(57.7% 0.245 27.325);
+  --dash-light-red-600: oklch(70.4% 0.191 22.216);
+  --dash-light-red-700: oklch(80.8% 0.114 19.571);
+  --dash-light-red-800: oklch(88.5% 0.062 18.334);
+  --dash-light-red-900: oklch(93.6% 0.032 17.717);
+  --dash-light-red-950: oklch(97.1% 0.013 17.38);
+  --dash-light-amber-50: oklch(27.9% 0.077 45.635);
+  --dash-light-amber-100: oklch(41.4% 0.112 45.904);
+  --dash-light-amber-200: oklch(47.3% 0.137 46.201);
+  --dash-light-amber-300: oklch(50% 0.15 48.998);
+  --dash-light-amber-400: oklch(60% 0.17 52);
+  --dash-light-amber-600: oklch(82.8% 0.189 84.429);
+  --dash-light-amber-700: oklch(87.9% 0.169 91.605);
+  --dash-light-amber-800: oklch(92.4% 0.12 95.746);
+  --dash-light-amber-900: oklch(96.2% 0.059 95.617);
+  --dash-light-amber-950: oklch(98.7% 0.022 95.277);
+  --dash-light-emerald-50: oklch(26.2% 0.051 172.552);
+  --dash-light-emerald-100: oklch(37.8% 0.077 168.94);
+  --dash-light-emerald-200: oklch(43.2% 0.095 166.913);
+  --dash-light-emerald-300: oklch(46% 0.11 165.612);
+  --dash-light-emerald-400: oklch(55% 0.13 164);
+  --dash-light-emerald-600: oklch(76.5% 0.177 163.223);
+  --dash-light-emerald-700: oklch(84.5% 0.143 164.978);
+  --dash-light-emerald-800: oklch(90.5% 0.093 164.15);
+  --dash-light-emerald-900: oklch(95% 0.052 163.051);
+  --dash-light-emerald-950: oklch(97.9% 0.021 166.113);
+  --dash-light-sky-50: oklch(29.3% 0.066 243.157);
+  --dash-light-sky-100: oklch(39.1% 0.09 240.876);
+  --dash-light-sky-200: oklch(44.3% 0.11 240.79);
+  --dash-light-sky-300: oklch(50% 0.134 242.749);
+  --dash-light-sky-400: oklch(55% 0.15 242);
+  --dash-light-sky-600: oklch(74.6% 0.16 232.661);
+  --dash-light-sky-700: oklch(82.8% 0.111 230.318);
+  --dash-light-sky-800: oklch(90.1% 0.058 230.902);
+  --dash-light-sky-900: oklch(95.1% 0.026 236.824);
+  --dash-light-sky-950: oklch(97.7% 0.013 236.62);
+  --tone-dark-neutral-500: oklch(65% 0 0);
+  --tone-dark-neutral-600: oklch(61% 0 0);
+}
+
 .dash {
   --radius-xs: 2px; --radius-sm: 2px; --radius-md: 2px; --radius-lg: 2px;
   --radius-xl: 2px; --radius-2xl: 2px; --radius-3xl: 2px; --radius: 2px;
-  --color-neutral-500: oklch(64% 0 0);
-  --color-neutral-600: oklch(60% 0 0);
-  --color-neutral-950: oklch(16.5% 0 0);
+  --color-neutral-500: var(--dash-dark-neutral-500);
+  --color-neutral-600: var(--dash-dark-neutral-600);
+  --color-neutral-950: var(--dash-dark-neutral-950);
   color-scheme: dark;
 }
 
 .dash[data-theme="light"] {
-  --color-white: #0e0e0e;
-  --color-black: #f4f4f4;
+  --color-white: var(--dash-light-white);
+  --color-black: var(--dash-light-black);
 
-  --color-neutral-50: oklch(14.5% 0 0);
-  --color-neutral-100: oklch(20.5% 0 0);
-  --color-neutral-200: oklch(26.9% 0 0);
-  --color-neutral-300: oklch(32% 0 0);
-  --color-neutral-400: oklch(42% 0 0);
-  --color-neutral-500: oklch(49% 0 0);
-  --color-neutral-600: oklch(54% 0 0);
-  --color-neutral-700: oklch(80% 0 0);
-  --color-neutral-800: oklch(88% 0 0);
-  --color-neutral-900: oklch(94% 0 0);
-  --color-neutral-950: #ffffff;
+  --color-neutral-50: var(--dash-light-neutral-50);
+  --color-neutral-100: var(--dash-light-neutral-100);
+  --color-neutral-200: var(--dash-light-neutral-200);
+  --color-neutral-300: var(--dash-light-neutral-300);
+  --color-neutral-400: var(--dash-light-neutral-400);
+  --color-neutral-500: var(--dash-light-neutral-500);
+  --color-neutral-600: var(--dash-light-neutral-600);
+  --color-neutral-700: var(--dash-light-neutral-700);
+  --color-neutral-800: var(--dash-light-neutral-800);
+  --color-neutral-900: var(--dash-light-neutral-900);
+  --color-neutral-950: var(--dash-light-neutral-950);
 
-  --color-red-50: oklch(25.8% 0.092 26.042);
-  --color-red-100: oklch(39.6% 0.141 25.723);
-  --color-red-200: oklch(44.4% 0.177 26.899);
-  --color-red-300: oklch(50.5% 0.213 27.518);
-  --color-red-400: oklch(57.7% 0.245 27.325);
-  --color-red-600: oklch(70.4% 0.191 22.216);
-  --color-red-700: oklch(80.8% 0.114 19.571);
-  --color-red-800: oklch(88.5% 0.062 18.334);
-  --color-red-900: oklch(93.6% 0.032 17.717);
-  --color-red-950: oklch(97.1% 0.013 17.38);
+  --color-red-50: var(--dash-light-red-50);
+  --color-red-100: var(--dash-light-red-100);
+  --color-red-200: var(--dash-light-red-200);
+  --color-red-300: var(--dash-light-red-300);
+  --color-red-400: var(--dash-light-red-400);
+  --color-red-600: var(--dash-light-red-600);
+  --color-red-700: var(--dash-light-red-700);
+  --color-red-800: var(--dash-light-red-800);
+  --color-red-900: var(--dash-light-red-900);
+  --color-red-950: var(--dash-light-red-950);
 
-  --color-amber-50: oklch(27.9% 0.077 45.635);
-  --color-amber-100: oklch(41.4% 0.112 45.904);
-  --color-amber-200: oklch(47.3% 0.137 46.201);
-  --color-amber-300: oklch(50% 0.15 48.998);
-  --color-amber-400: oklch(60% 0.17 52);
-  --color-amber-600: oklch(82.8% 0.189 84.429);
-  --color-amber-700: oklch(87.9% 0.169 91.605);
-  --color-amber-800: oklch(92.4% 0.12 95.746);
-  --color-amber-900: oklch(96.2% 0.059 95.617);
-  --color-amber-950: oklch(98.7% 0.022 95.277);
+  --color-amber-50: var(--dash-light-amber-50);
+  --color-amber-100: var(--dash-light-amber-100);
+  --color-amber-200: var(--dash-light-amber-200);
+  --color-amber-300: var(--dash-light-amber-300);
+  --color-amber-400: var(--dash-light-amber-400);
+  --color-amber-600: var(--dash-light-amber-600);
+  --color-amber-700: var(--dash-light-amber-700);
+  --color-amber-800: var(--dash-light-amber-800);
+  --color-amber-900: var(--dash-light-amber-900);
+  --color-amber-950: var(--dash-light-amber-950);
 
-  --color-emerald-50: oklch(26.2% 0.051 172.552);
-  --color-emerald-100: oklch(37.8% 0.077 168.94);
-  --color-emerald-200: oklch(43.2% 0.095 166.913);
-  --color-emerald-300: oklch(46% 0.11 165.612);
-  --color-emerald-400: oklch(55% 0.13 164);
-  --color-emerald-600: oklch(76.5% 0.177 163.223);
-  --color-emerald-700: oklch(84.5% 0.143 164.978);
-  --color-emerald-800: oklch(90.5% 0.093 164.15);
-  --color-emerald-900: oklch(95% 0.052 163.051);
-  --color-emerald-950: oklch(97.9% 0.021 166.113);
+  --color-emerald-50: var(--dash-light-emerald-50);
+  --color-emerald-100: var(--dash-light-emerald-100);
+  --color-emerald-200: var(--dash-light-emerald-200);
+  --color-emerald-300: var(--dash-light-emerald-300);
+  --color-emerald-400: var(--dash-light-emerald-400);
+  --color-emerald-600: var(--dash-light-emerald-600);
+  --color-emerald-700: var(--dash-light-emerald-700);
+  --color-emerald-800: var(--dash-light-emerald-800);
+  --color-emerald-900: var(--dash-light-emerald-900);
+  --color-emerald-950: var(--dash-light-emerald-950);
 
-  --color-sky-50: oklch(29.3% 0.066 243.157);
-  --color-sky-100: oklch(39.1% 0.09 240.876);
-  --color-sky-200: oklch(44.3% 0.11 240.79);
-  --color-sky-300: oklch(50% 0.134 242.749);
-  --color-sky-400: oklch(55% 0.15 242);
-  --color-sky-600: oklch(74.6% 0.16 232.661);
-  --color-sky-700: oklch(82.8% 0.111 230.318);
-  --color-sky-800: oklch(90.1% 0.058 230.902);
-  --color-sky-900: oklch(95.1% 0.026 236.824);
-  --color-sky-950: oklch(97.7% 0.013 236.62);
+  --color-sky-50: var(--dash-light-sky-50);
+  --color-sky-100: var(--dash-light-sky-100);
+  --color-sky-200: var(--dash-light-sky-200);
+  --color-sky-300: var(--dash-light-sky-300);
+  --color-sky-400: var(--dash-light-sky-400);
+  --color-sky-600: var(--dash-light-sky-600);
+  --color-sky-700: var(--dash-light-sky-700);
+  --color-sky-800: var(--dash-light-sky-800);
+  --color-sky-900: var(--dash-light-sky-900);
+  --color-sky-950: var(--dash-light-sky-950);
 
   color-scheme: light;
 }
@@ -411,7 +491,7 @@ html {
    list of a <select>, which the global rule draws dark. */
 .dash [class*="color-scheme"] { color-scheme: inherit; }
 .dash[data-theme="light"] select { color-scheme: light; }
-.dash[data-theme="light"] select option { background-color: #ffffff; color: #0e0e0e; }
+.dash[data-theme="light"] select option { background-color: var(--color-neutral-950); color: var(--color-white); }
 
 /* Set for two frames while the dashboard theme flips (see lib/dashTheme.js). */
 .dash-switching .dash, .dash-switching .dash * { transition: none !important; }
@@ -420,8 +500,8 @@ html {
    neutral-500/600, which sit under 4.5:1 on their near-black panels. Lifted
    here so every caption in the mockups stays readable. */
 .tone-dark {
-  --color-neutral-500: oklch(65% 0 0);
-  --color-neutral-600: oklch(61% 0 0);
+  --color-neutral-500: var(--tone-dark-neutral-500);
+  --color-neutral-600: var(--tone-dark-neutral-600);
 }
 
 
@@ -429,8 +509,25 @@ html {
    on carbon, under AA for normal-size text, so text that turns red on hover
    uses a shade tuned to its background: deeper on light, brighter on dark.
    Full stops, rules and fills keep the brand red. */
-:root { --signal-text: #c8271f; }
-.bg-carbon, footer, .tone-dark, .nav-dark { --signal-text: #f04a44; }
+:root { --signal-text: var(--color-signal-text); }
+.bg-carbon, footer, .tone-dark, .nav-dark { --signal-text: var(--color-signal-hover); }
 .hover\:text-signal:hover,
 .group:hover .group-hover\:text-signal,
 .link-quiet:hover { color: var(--signal-text); }
+
+/* HeroUI tokens in the brand palette: black, white and the red. Primary is a
+   square ink block (Grid's primary control); focus is the brand red. */
+:root {
+  --accent: var(--color-carbon);
+  --accent-foreground: var(--color-sheet);
+  --focus: var(--color-signal);
+  --link: var(--color-carbon);
+  --background: var(--color-sheet);
+  --foreground: var(--color-carbon);
+  --default: var(--color-sheet);
+  --default-foreground: var(--color-carbon);
+  --radius: 0;
+  --field-radius: 0;
+}
+.button { border-radius: 0; }
+.button--primary:hover { --button-bg-hover: color-mix(in oklab, var(--color-carbon) 86%, var(--color-sheet)); }

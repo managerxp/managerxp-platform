@@ -37,10 +37,10 @@ export const PRODUCTS = [
     id: 'flowxp',
     Icon: Sparkles,
     name: 'FlowXP',
-    category: 'Restaurant Billing Software',
+    category: 'Billing, Stock and GST Software',
     description:
-      'Billing software for restaurants: counter billing, GST invoices, payments and stock, with reports on every sale.',
-    stations: ['Billing', 'GST invoices', 'Payments', 'Stock', 'Reports'],
+      'AI billing, inventory and GST software for Indian businesses: shops, restaurants, salons, pharmacies and more, with a daily note on what to do next.',
+    stations: ['Billing', 'Stock', 'GST', 'Customers', 'AI insights'],
     status: 'available',
     statusLabel: 'Available',
     href: 'https://flowxp.in',

@@ -65,7 +65,7 @@ const About = () => (
           Founded in 2026 in Hyderabad, ManagerXP Private Limited designs and builds software for operations where timing, money and people move at once.
         </p>
         <p className="max-w-[40ch] text-graphite">
-          We started with gaming cafés, an environment that punishes slow or unreliable software. That work became CafeXP, then RaceXP for sim racing and FlowXP for restaurant billing. The same engineering now goes into custom systems for other businesses.
+          We started with gaming cafés, an environment that punishes slow or unreliable software. That work became CafeXP, then RaceXP for sim racing and FlowXP for billing, stock and GST. The same engineering now goes into custom systems for other businesses.
         </p>
         <ul className="flex flex-wrap gap-x-8 gap-y-2 pt-2 text-lg font-semibold">
           {PRODUCTS.map((p) => (
