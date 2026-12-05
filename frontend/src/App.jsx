@@ -373,6 +373,16 @@ const AppLayout = () => {
   )
 }
 
+// The app without its router, so the build-time prerender can wrap it in a
+// StaticRouter (scripts/prerender.mjs).
+export const AppTree = () => (
+  <MotionConfig reducedMotion="user">
+    <AuthProvider>
+      <AppLayout />
+    </AuthProvider>
+  </MotionConfig>
+)
+
 const App = () => {
   return (
     <Router>
