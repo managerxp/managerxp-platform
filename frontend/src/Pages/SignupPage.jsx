@@ -8,6 +8,7 @@ import { COUNTRIES, countryByCode, flagOf, joinPhone } from '../lib/geo';
 import AuthLayout, { authFieldClasses, authLabelClasses, ConsentCheckbox } from '../components/AuthLayout';
 import LocationSelector from '../components/LocationSelector';
 import VerifyEmailStep from '../components/VerifyEmailStep';
+import Seo from '../components/site/Seo';
 
 /*
  * Sign up — one page, whether the visitor arrived at /signup or /start-trial.
@@ -199,6 +200,12 @@ const SignupPage = () => {
   }
 
   return (
+    <>
+    <Seo
+      title="Start a CafeXP free trial | ManagerXP"
+      description="Create a CafeXP account for your gaming café: a 15-day free trial, no card required. Gaming café management software by ManagerXP."
+      path="/signup"
+    />
     <AuthLayout
       wide={step === 2}
       title={step === 1 ? 'Create your CafeXP account' : 'Tell us about your café'}
@@ -448,6 +455,7 @@ const SignupPage = () => {
         </form>
       )}
     </AuthLayout>
+    </>
   );
 };
 

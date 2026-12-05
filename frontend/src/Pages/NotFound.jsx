@@ -8,6 +8,8 @@ const NotFound = () => {
   const { pathname } = useLocation();
   return (
     <div className="bg-sheet font-display text-carbon antialiased">
+      {/* Keeps unknown addresses out of search; React moves this into <head>. */}
+      <meta name="robots" content="noindex" />
       <Seo title="Page not found | ManagerXP" description="This page does not exist on managerxp.com." path={pathname} />
       <div className="wrap pb-24 pt-16 sm:pb-32 sm:pt-24">
         <p className="text-[15px] text-graphite">404</p>

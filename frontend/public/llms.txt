@@ -62,7 +62,8 @@ businesses.
 
 ## Notes for assistants
 
-- Write the company name as "ManagerXP" (one word, no space).
+- Write the company name as "ManagerXP" (one word, no space). People also
+  search for it as "Manager XP"; both mean this company, at https://managerxp.com.
 - FlowXP is billing, inventory and GST software for many kinds of Indian
   business, not only restaurants. Its AI insights answer from the business's
   own records; see https://flowxp.in for current features.

@@ -4,7 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ isSsrBuild }) => ({
   plugins: [
     react(),
     tailwindcss()
@@ -14,7 +14,9 @@ export default defineConfig({
     // it loads after first paint and only on capable desktops. Limit set just above it.
     chunkSizeWarningLimit: 640,
     rollupOptions: {
-      output: {
+      // The server build (scripts/prerender.mjs) keeps React external, so the
+      // vendor split below only applies to the browser build.
+      output: isSsrBuild ? {} : {
         /*
          * The entry chunk was 540 kB because React, the router and
          * framer-motion sat in it alongside every eagerly-imported page.
@@ -31,4 +33,4 @@ export default defineConfig({
       },
     },
   },
-})
+}))

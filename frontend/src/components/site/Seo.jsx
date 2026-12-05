@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { recordHead } from '../../lib/seoHead';
 
 const ORIGIN = 'https://managerxp.com';
 
@@ -18,6 +19,7 @@ const setMeta = (attr, key, value) => {
  * homepage defaults and everyone else gets the page's own.
  */
 const Seo = ({ title, description, path = '/' }) => {
+  if (import.meta.env.SSR) recordHead({ title, description, path });
   useEffect(() => {
     const url = ORIGIN + path;
     document.title = title;
