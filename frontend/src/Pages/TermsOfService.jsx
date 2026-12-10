@@ -250,7 +250,7 @@ const TermsOfService = () => (
       <p className="text-graphite">
         ManagerXP Private Limited
         <br />
-        Email: <a className="underline underline-offset-4 hover:text-signal" href="mailto:managerxp2026@gmail.com">managerxp2026@gmail.com</a>
+        Email: <a className="underline underline-offset-4 hover:text-signal" href="mailto:info@managerxp.com">info@managerxp.com</a>
         <br />
         Address: 8-2-644/1/205 F205, Hiline Complex, Road No.12, Banjara Hills, Hyderabad- 500034.
         <br />

@@ -8,7 +8,7 @@ import { sendMail, contactFormEmail, demoRequestEmail } from '../modules/mail/ma
  * email_outbox, so a form submission here can only fail on a missing/bad
  * field, never on the mail server being unreachable.
  */
-const INBOX = 'managerxp2026@gmail.com';
+const INBOX = 'hello@managerxp.com';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 

@@ -42,7 +42,7 @@ const organization = {
   url: `${ORIGIN}/`,
   logo: `${ORIGIN}/logo.png`,
   description: 'ManagerXP is an Indian software company that designs and builds AI-powered products and custom systems for operations that run in real time. Makers of CafeXP, RaceXP and FlowXP.',
-  email: 'managerxp2026@gmail.com',
+  email: 'hello@managerxp.com',
   telephone: '+91-96795-49136',
   address: {
     '@type': 'PostalAddress',

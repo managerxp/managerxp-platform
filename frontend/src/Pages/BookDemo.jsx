@@ -32,7 +32,7 @@ const BookDemoPage = () => {
       }, (error) => {
           setStatus({
             type: error.status === 503 ? 'warn' : 'error',
-            message: error.message || 'Your request could not be sent. Please try again, or email managerxp2026@gmail.com.'
+            message: error.message || 'Your request could not be sent. Please try again, or email hello@managerxp.com.'
           });
       })
       .finally(() => {

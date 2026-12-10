@@ -44,7 +44,7 @@ A small engineering company that ships its own operational products in demanding
 
 ## Evidence on Hand
 
-- Real contact info: managerxp2026@gmail.com, +91 9679549136, 8-2-644/1/205 F205, Hiline Complex, Road No.12, Banjara Hills, Hyderabad 500034. LinkedIn `linkedin.com/company/managerxp`, Instagram `instagram.com/manager.xp`.
+- Real contact info: hello@managerxp.com, +91 9679549136, 8-2-644/1/205 F205, Hiline Complex, Road No.12, Banjara Hills, Hyderabad 500034. LinkedIn `linkedin.com/company/managerxp`, Instagram `instagram.com/manager.xp`.
 - Founders: Abdul Hayyu (Founder), Mubashir Lone (Co-Founder), Hyderabad (About page bios).
 - Startup India / DPIIT recognition badge.
 - Working interactive CafeXP product mockups (CommandCenter, StationOps, BillingDesk, PeopleOps, FnbInventory, AnalyticsPeak, CafeXPAI) and RaceXP telemetry preview.

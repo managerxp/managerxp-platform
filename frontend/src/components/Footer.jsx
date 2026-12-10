@@ -89,7 +89,7 @@ const Footer = () => (
         <div className="lg:col-span-3">
           <Heading>Contact</Heading>
           <address className="space-y-2.5 not-italic">
-            <a href="mailto:managerxp2026@gmail.com" className={`${linkClass} block break-all`}>managerxp2026@gmail.com</a>
+            <a href="mailto:hello@managerxp.com" className={`${linkClass} block break-all`}>hello@managerxp.com</a>
             <a href="tel:+919679549136" className={`${linkClass} block`}>+91 96795 49136</a>
             <p className="text-[15px] leading-snug text-sheet/60">
               8-2-644/1/205 F205, Hiline Complex, Road No. 12, Banjara Hills, Hyderabad 500034
