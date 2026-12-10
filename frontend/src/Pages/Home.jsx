@@ -179,7 +179,7 @@ const Home = () => {
             </Link>
           </h2>
           <p className="mt-10 flex flex-wrap gap-x-8 gap-y-2 text-lg text-sheet/70">
-            <a href="mailto:managerxp2026@gmail.com" className="link-quiet hover:text-sheet">managerxp2026@gmail.com</a>
+            <a href="mailto:hello@managerxp.com" className="link-quiet hover:text-sheet">hello@managerxp.com</a>
             <a href="tel:+919679549136" className="link-quiet hover:text-sheet">+91 96795 49136</a>
           </p>
         </div>

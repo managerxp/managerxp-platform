@@ -25,7 +25,7 @@ const ContactPage = () => {
         (error) => {
           setStatus({
             type: error.status === 503 ? 'warn' : 'error',
-            message: error.message || 'Your message could not be sent. Please try again, or email managerxp2026@gmail.com directly.',
+            message: error.message || 'Your message could not be sent. Please try again, or email hello@managerxp.com directly.',
           });
         }
       )
@@ -36,7 +36,7 @@ const ContactPage = () => {
     <div className="bg-sheet font-display text-carbon antialiased">
       <Seo
         title="Contact ManagerXP | Start a Conversation"
-        description="Tell ManagerXP about your project, product question or partnership. Email managerxp2026@gmail.com or call +91 96795 49136. Banjara Hills, Hyderabad."
+        description="Tell ManagerXP about your project, product question or partnership. Email hello@managerxp.com or call +91 96795 49136. Banjara Hills, Hyderabad."
         path="/contact"
       />
 
@@ -51,10 +51,23 @@ const ContactPage = () => {
           <aside className="space-y-10 lg:col-span-4">
             <div>
               <h2 className="text-[15px] text-graphite">Email</h2>
-              <a href="mailto:managerxp2026@gmail.com" className="mt-2 block break-all text-[26px] font-bold tracking-[-0.02em] hover:text-signal">
-                managerxp2026@gmail.com
+              <a href="mailto:hello@managerxp.com" className="mt-2 block break-all text-[22px] font-bold tracking-[-0.02em] hover:text-signal">
+                hello@managerxp.com
               </a>
               <p className="mt-1 text-[15px] text-graphite">Replies usually within 24 hours.</p>
+            </div>
+            <div>
+              <h2 className="text-[15px] text-graphite">Already a customer?</h2>
+              <a href="mailto:support@managerxp.com" className="mt-2 block break-all text-lg font-bold hover:text-signal">
+                support@managerxp.com
+              </a>
+            </div>
+            <div>
+              <h2 className="text-[15px] text-graphite">Write to the founder</h2>
+              <a href="mailto:hayyu@managerxp.com" className="mt-2 block break-all text-lg font-bold hover:text-signal">
+                hayyu@managerxp.com
+              </a>
+              <p className="mt-1 text-[15px] text-graphite">Abdul Hayyu</p>
             </div>
             <div>
               <h2 className="text-[15px] text-graphite">Phone</h2>

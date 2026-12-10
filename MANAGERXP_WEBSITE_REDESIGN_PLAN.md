@@ -28,7 +28,7 @@ Scope: the public marketing site in `frontend/` (React 19 + Vite 7 + Tailwind v4
 | Forms | Contact + Book a demo post to backend SMTP (`src/lib/contactEmail.js`) | **Retain** untouched; restyle only. |
 | SEO | One static title/description for every route ("Cafe Management Software"), sitemap, robots, `llms.txt` | **Improve**: per-route title/description/OG/canonical, updated sitemap + `llms.txt`. |
 | Accessibility | Skip link, focus-visible ring, `MotionConfig reducedMotion="user"`, mobile focus trap | **Retain** and extend to the dropdown. |
-| Real facts | Email managerxp2026@gmail.com, phone +91 9679549136, Hyderabad address, LinkedIn, Instagram, DPIIT Startup India badge, founders Abdul Hayyu and Mubashir Lone | Used verbatim; nothing invented. |
+| Real facts | Email hello@managerxp.com, phone +91 9679549136, Hyderabad address, LinkedIn, Instagram, DPIIT Startup India badge, founders Abdul Hayyu and Mubashir Lone | Used verbatim; nothing invented. |
 | Absent facts | No clients, testimonials, case studies, certifications, metrics | **Never fabricated.** Industries are framed as target environments. |
 
 Skills used: **Impeccable** (context, init → `frontend/PRODUCT.md`, new-work direction roll with challengers, craft floor, detector), ponytail (minimal-diff engineering). No image generation was available, so the build is code-led.
