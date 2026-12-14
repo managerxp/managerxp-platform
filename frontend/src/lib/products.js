@@ -1,9 +1,9 @@
-import { Gamepad2, Flag, Sparkles } from 'lucide-react';
+import { Gamepad2, Flag, Sparkles, HeartPulse } from 'lucide-react';
 
 /*
- * The three ManagerXP products, in one place. The nav dropdown, the homepage
+ * The ManagerXP products, in one place. The nav dropdown, the homepage
  * product cards, the /products hub and the footer all read this, so a product
- * is described (and FlowXP is treated as external, new tab) the same way
+ * is described (and FlowXP and HealthXP are treated as external, new tab) the same way
  * everywhere. `stations` are the product's real modules.
  */
 export const PRODUCTS = [
@@ -44,7 +44,23 @@ export const PRODUCTS = [
     status: 'available',
     statusLabel: 'Available',
     href: 'https://flowxp.in',
+    domain: 'flowxp.in',
     external: true,
     cta: 'Explore FlowXP',
+  },
+  {
+    id: 'healthxp',
+    Icon: HeartPulse,
+    name: 'HealthXP',
+    category: 'Hospital Management Software (HIMS)',
+    description:
+      'A hospital information system that connects OPD, IPD, lab, pharmacy, billing and accounts, so a patient is registered once and nothing is typed twice. Ayushman Bharat (ABDM) integration is in sandbox testing.',
+    stations: ['OPD and queue', 'IPD and beds', 'Lab', 'Pharmacy', 'Billing', 'Accounts', 'ABDM (testing)'],
+    status: 'available',
+    statusLabel: 'Available',
+    href: 'https://health.managerxp.com/',
+    domain: 'health.managerxp.com',
+    external: true,
+    cta: 'Explore HealthXP',
   },
 ];

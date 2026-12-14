@@ -12,7 +12,7 @@ export const faqs = [
   },
   {
     q: 'How do ManagerXP, CafeXP and RaceXP relate?',
-    a: 'ManagerXP is the technology company that builds them. CafeXP is the product you can run today for gaming and internet cafes, in three packages: Basic, Pro and Elite. RaceXP is a sim racing platform still in development. FlowXP, our AI billing, inventory and GST software for Indian businesses, lives at flowxp.in.'
+    a: 'ManagerXP is the technology company that builds them. CafeXP is the product you can run today for gaming and internet cafes, in three packages: Basic, Pro and Elite. RaceXP is a sim racing platform still in development. FlowXP, our AI billing, inventory and GST software for Indian businesses, lives at flowxp.in. HealthXP, our hospital management software (HIMS), lives at health.managerxp.com.'
   },
   {
     q: 'Which CafeXP package should I pick?',

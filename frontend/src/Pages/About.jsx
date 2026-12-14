@@ -34,7 +34,7 @@ const founders = [
 
 const principles = [
   ['Show working software', 'We prove capability with products people run every day, not with claims.'],
-  ['Company first, products second', 'CafeXP, RaceXP and FlowXP are what our engineering has built so far, not the limit of it.'],
+  ['Company first, products second', 'CafeXP, RaceXP, FlowXP and HealthXP are what our engineering has built so far, not the limit of it.'],
   ['Honest status', 'What is in development is labelled as such. What is a target is called a target.'],
   ['One clear next step', 'Every conversation ends with a plan you can act on.'],
 ];
@@ -65,7 +65,7 @@ const About = () => (
           Founded in 2026 in Hyderabad, ManagerXP Private Limited designs and builds software for operations where timing, money and people move at once.
         </p>
         <p className="max-w-[40ch] text-graphite">
-          We started with gaming cafés, an environment that punishes slow or unreliable software. That work became CafeXP, then RaceXP for sim racing and FlowXP for billing, stock and GST. The same engineering now goes into custom systems for other businesses.
+          We started with gaming cafés, an environment that punishes slow or unreliable software. That work became CafeXP, then RaceXP for sim racing FlowXP for billing, stock and GST, and HealthXP for hospitals. The same engineering now goes into custom systems for other businesses.
         </p>
         <ul className="flex flex-wrap gap-x-8 gap-y-2 pt-2 text-lg font-semibold">
           {PRODUCTS.map((p) => (

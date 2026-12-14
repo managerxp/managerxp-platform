@@ -145,7 +145,7 @@ const ScrollToTop = () => {
 // change. Layout effects run before any page's <Seo> effect, so pages that set
 // their own metadata still win and pages that don't never inherit a stale one.
 const DEFAULT_TITLE = 'ManagerXP | AI-Powered Software Products & Custom Technology'
-const DEFAULT_DESCRIPTION = 'ManagerXP builds intelligent software products and custom technology solutions that simplify complex operations, automate workflows and help businesses scale. Makers of CafeXP, RaceXP and FlowXP.'
+const DEFAULT_DESCRIPTION = 'ManagerXP builds intelligent software products and custom technology solutions that simplify complex operations, automate workflows and help businesses scale. Makers of CafeXP, RaceXP, FlowXP and HealthXP.'
 const RouteMetaReset = () => {
   const { pathname } = useLocation()
   useLayoutEffect(() => {

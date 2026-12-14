@@ -66,7 +66,7 @@ const Home = () => {
     <div className="bg-sheet font-display text-carbon antialiased">
       <Seo
         title="ManagerXP | Software for businesses that never stop"
-        description="ManagerXP designs and builds AI-powered products and custom systems for operations that run in real time. Makers of CafeXP, RaceXP and FlowXP."
+        description="ManagerXP designs and builds AI-powered products and custom systems for operations that run in real time. Makers of CafeXP, RaceXP, FlowXP and HealthXP."
         path="/"
       />
 

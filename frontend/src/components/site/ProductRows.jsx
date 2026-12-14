@@ -5,8 +5,8 @@ import ProductLink from './ProductLink';
 
 /**
  * The products as poster rows: a huge name, what it is, and where it goes.
- * The whole row is the link; hovering turns the name red. FlowXP leaves for
- * its own site in a new tab (ProductLink handles that).
+ * The whole row is the link; hovering turns the name red. FlowXP and HealthXP leave
+ * for their own sites in a new tab (ProductLink handles that).
  */
 const ProductRows = ({ headingLevel = 'h3' }) => {
   const H = headingLevel;
@@ -21,7 +21,7 @@ const ProductRows = ({ headingLevel = 'h3' }) => {
             <span className="text-lg leading-snug md:col-span-6 lg:col-span-7">
               <span className="font-semibold">{p.category}</span>
               {p.status === 'development' && <span className="text-graphite"> · in development</span>}
-              {p.external && <span className="text-graphite"> · flowxp.in</span>}
+              {p.external && <span className="text-graphite"> · {p.domain}</span>}
               <span className="mt-2 hidden max-w-[60ch] text-[16px] text-graphite lg:block">{p.description}</span>
             </span>
             <span aria-hidden="true" className="hidden justify-end md:col-span-1 md:flex">

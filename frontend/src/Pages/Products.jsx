@@ -9,16 +9,16 @@ import ProductRows from '../components/site/ProductRows';
 const Products = () => (
   <div className="bg-sheet font-display text-carbon antialiased">
     <Seo
-      title="Products | CafeXP, RaceXP and FlowXP by ManagerXP"
-      description="ManagerXP's software products: CafeXP for gaming café management, RaceXP for sim racing technology (in development), and FlowXP, AI billing, inventory and GST software for Indian businesses."
+      title="Products | CafeXP, RaceXP, FlowXP and HealthXP by ManagerXP"
+      description="ManagerXP's software products: CafeXP for gaming café management, RaceXP for sim racing technology (in development), FlowXP, AI billing, inventory and GST software for Indian businesses, and HealthXP, hospital management software (HIMS)."
       path="/products"
     />
 
     <div className="wrap pb-20 pt-10 sm:pb-20 sm:pt-16">
       <SectionHeading
         as="h1"
-        title="Three products, one team"
-        description="CafeXP and FlowXP are available today. RaceXP is in development. FlowXP lives on its own site."
+        title="Four products, one team"
+        description="CafeXP, FlowXP and HealthXP are available today. RaceXP is in development. FlowXP and HealthXP live on their own sites."
       />
 
       <div className="mt-16">
