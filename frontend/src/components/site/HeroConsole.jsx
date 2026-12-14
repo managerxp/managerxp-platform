@@ -2,7 +2,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 
 /*
- * The homepage hero's product console: CafeXP, FlowXP and RaceXP screens
+ * The homepage hero's product console: CafeXP, FlowXP, HealthXP and RaceXP screens
  * on sample data.
  * The tabs advance on their own until the visitor touches them. Reduced
  * motion gets still screens and no auto-advance.
@@ -151,6 +151,59 @@ const FlowScreen = () => {
   );
 };
 
+/* ------------------------------------------------------------ HealthXP -- */
+
+// HealthXP's point: one record from front desk to ledger. Five OPD tokens
+// move through the hospital; each second one of them takes the next step.
+const STAGES = ['Check-in', 'Vitals', 'Doctor', 'Lab', 'Pharmacy', 'Billing'];
+const EVENTS = [
+  'checked in, token issued',
+  'vitals recorded, sent to the doctor',
+  'seen by the doctor, lab tests ordered',
+  'lab results back with the doctor',
+  'medicines dispensed from the prescription',
+  'bill paid by UPI, posted to accounts',
+];
+// When a patient finishes billing, the next one takes the row with a new token.
+const PATIENTS = [['General medicine', 4], ['Paediatrics', 2], ['Orthopaedics', 1], ['ENT', 5], ['Gynaecology', 0]];
+
+const HealthScreen = () => {
+  const t = useTick();
+  const n = PATIENTS.length;
+  const rows = PATIENTS.map(([dept, base], i) => {
+    const step = base + Math.floor((t + i) / n);
+    const visit = Math.floor(step / STAGES.length);
+    return [`T-${String(21 + i + visit * n).padStart(3, '0')}`, dept, step % STAGES.length, i];
+  });
+  const moved = rows[(n - (t % n)) % n];
+
+  return (
+    <div className="flex h-full flex-col">
+      <p className="poster-h text-[clamp(1.5rem,2.3vw,2rem)]">One record, front desk to ledger<span className="text-signal">.</span></p>
+      <p className="mt-4 flex justify-between text-sm text-sheet/60"><span>OPD today</span><span>Check-in to billing</span></p>
+      <ul className="mt-2 border-t border-sheet/15">
+        {rows.map(([token, dept, stage, row]) => (
+          <li key={row} className="grid grid-cols-[4rem_1fr_auto] items-center gap-3 border-b border-sheet/15 py-2.5 text-base">
+            <span className="font-semibold tabular-nums">{token}</span>
+            <span className="truncate text-sheet/70">{dept}</span>
+            <span className="flex items-center gap-3">
+              <span className="hidden w-20 text-right text-sm sm:inline">{STAGES[stage]}</span>
+              <span aria-hidden="true" className="flex gap-1">
+                {STAGES.map((st, k) => (
+                  <span key={st} className={`h-2 w-3 transition-colors duration-200 sm:w-4 ${k === stage ? 'bg-signal' : k < stage ? 'bg-sheet/70' : 'bg-sheet/15'}`} />
+                ))}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-auto pt-4 text-sm text-sheet/60">
+        <span className="text-sheet">{moved[0]}</span> {EVENTS[moved[2]]}. <a href="https://health.managerxp.com/" target="_blank" rel="noreferrer" className="link-quiet text-sheet">health.managerxp.com</a>
+      </p>
+    </div>
+  );
+};
+
 /* -------------------------------------------------------------- RaceXP -- */
 
 const RIGS = [[83412, 410], [84105, 650], [82976, 380], [85230, 720]];
@@ -188,6 +241,7 @@ const RaceScreen = () => {
 const TABS = [
   { name: 'CafeXP', job: 'Gaming cafés', Screen: CafeScreen },
   { name: 'FlowXP', job: 'Billing, stock, GST', Screen: FlowScreen },
+  { name: 'HealthXP', job: 'Hospitals', Screen: HealthScreen },
   { name: 'RaceXP', job: 'Sim racing', Screen: RaceScreen },
 ];
 const DWELL = 9; // seconds per tab while auto-advancing
@@ -220,7 +274,7 @@ const HeroConsole = () => {
 
   return (
     <div className="text-sheet">
-      <div role="tablist" aria-label="Products" onKeyDown={onKey} className="grid grid-cols-3 border-b border-sheet/15">
+      <div role="tablist" aria-label="Products" onKeyDown={onKey} className="grid grid-cols-4 gap-x-3 border-b border-sheet/15">
         {TABS.map((tab, k) => (
           <button
             key={tab.name}
@@ -233,7 +287,7 @@ const HeroConsole = () => {
             onClick={() => pick(k)}
             className={`pb-3 text-left transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-signal ${k === i ? 'text-sheet' : 'text-sheet/40 hover:text-sheet/75'}`}
           >
-            <span className="block text-xl font-semibold sm:text-2xl">{tab.name}</span>
+            <span className="block text-base font-semibold sm:text-xl lg:text-2xl">{tab.name}</span>
             <span className="mt-0.5 hidden text-sm opacity-70 sm:block">{tab.job}</span>
           </button>
         ))}
