@@ -33,7 +33,7 @@ test('product console: tabs switch, reduced motion holds still', async ({ browse
     page.on('pageerror', (e) => errors.push(e.message));
     await page.goto('/');
     const tabs = page.getByRole('tab');
-    await expect(tabs).toHaveCount(3);
+    await expect(tabs).toHaveCount(4);
     // Reduced motion: no auto-advance, so the first tab stays selected.
     if (reducedMotion === 'reduce') {
       await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
@@ -46,6 +46,8 @@ test('product console: tabs switch, reduced motion holds still', async ({ browse
     await tabs.nth(1).click();
     await expect(tabs.nth(1)).toHaveAttribute('aria-selected', 'true');
     await expect(page.getByRole('tabpanel')).toContainText('tells you what to do next');
+    await tabs.nth(2).click();
+    await expect(page.getByRole('tabpanel')).toContainText('front desk to ledger');
     await expect(page.getByText('Sample data, for illustration.')).toBeVisible();
     expect(errors).toEqual([]);
     await ctx.close();
