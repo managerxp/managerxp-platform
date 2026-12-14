@@ -41,7 +41,7 @@ const organization = {
   legalName: 'ManagerXP Private Limited',
   url: `${ORIGIN}/`,
   logo: `${ORIGIN}/logo.png`,
-  description: 'ManagerXP is an Indian software company that designs and builds AI-powered products and custom systems for operations that run in real time. Makers of CafeXP, RaceXP, FlowXP and HealthXP.',
+  description: 'ManagerXP is an Indian software company that designs and builds AI-powered products and custom systems for operations that run in real time. Makers of CafeXP, RaceXP and FlowXP.',
   email: 'hello@managerxp.com',
   telephone: '+91-96795-49136',
   address: {
@@ -53,7 +53,7 @@ const organization = {
     addressCountry: 'IN',
   },
   sameAs: ['https://linkedin.com/company/managerxp', 'https://www.instagram.com/manager.xp'],
-  owns: [{ '@id': `${ORIGIN}/products/cafexp#software` }, { '@type': 'SoftwareApplication', name: 'FlowXP', url: 'https://flowxp.in' }, { '@type': 'SoftwareApplication', name: 'HealthXP', applicationCategory: 'BusinessApplication', url: 'https://health.managerxp.com/' }],
+  owns: [{ '@id': `${ORIGIN}/products/cafexp#software` }, { '@type': 'SoftwareApplication', name: 'FlowXP', url: 'https://flowxp.in' }],
 };
 const website = {
   '@type': 'WebSite',

@@ -47,7 +47,7 @@ const Solutions = () => (
           Your challenge. Our engineering<Dot />
         </h2>
         <p className="mt-6 max-w-[50ch] text-lg leading-snug text-sheet/70">
-          From intelligent automation to complex business systems, built by the same team that ships CafeXP, FlowXP and HealthXP.
+          From intelligent automation to complex business systems, built by the same team that ships CafeXP and FlowXP.
         </p>
 
         <ul className="mt-14 grid gap-x-10 border-t border-sheet/20 sm:grid-cols-2">

@@ -108,7 +108,7 @@ const ContactPage = () => {
                 name="subject"
                 required
                 className={fieldClass}
-                placeholder="Custom project, CafeXP, RaceXP, FlowXP, HealthXP, partnership…"
+                placeholder="Custom project, CafeXP, RaceXP, FlowXP, partnership…"
               />
             </div>
 

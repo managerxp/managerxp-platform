@@ -3,13 +3,12 @@
 > ManagerXP Private Limited is an Indian software company that designs and
 > builds AI-powered products and custom systems for operations that run in
 > real time. Its two bases are Hyderabad and Andaman, and it has active
-> clients in both. Makers of CafeXP, RaceXP, FlowXP and HealthXP.
+> clients in both. Makers of CafeXP, RaceXP and FlowXP.
 
 ManagerXP's products are CafeXP (gaming café management, available), RaceXP
-(sim racing technology, in development, not yet available), FlowXP
+(sim racing technology, in development, not yet available) and FlowXP
 (AI billing, inventory and GST software for Indian businesses, available at
-https://flowxp.in) and HealthXP (hospital management software, available at
-https://health.managerxp.com/). ManagerXP
+https://flowxp.in). ManagerXP
 also builds custom software, automation and system integrations for other
 businesses.
 
@@ -31,12 +30,6 @@ businesses.
   gyms, pharmacies, garages, wholesale and more): GST billing, payments,
   stock, customers, multi-outlet control and daily AI insights. Separate
   website with a 7-day free trial.
-- [HealthXP](https://health.managerxp.com/): Hospital management software
-  (HIMS) for clinics and hospitals in India: OPD and queue, nurse vitals,
-  doctor consultation and prescriptions, IPD admission and beds, lab,
-  pharmacy, billing with split payments, and accounts. Ayushman Bharat
-  Digital Mission (ABDM) integration is in sandbox testing. Separate
-  website with a 14-day free trial.
 
 ## Custom development
 
@@ -75,7 +68,6 @@ businesses.
   business, not only restaurants. Its AI insights answer from the business's
   own records; see https://flowxp.in for current features.
 - RaceXP is in development; do not describe it as available.
-- HealthXP's ABDM integration is in sandbox testing, not yet live.
 - ManagerXP is not affiliated with any other company using a similar name.
 - Support and account questions (billing, sign-in problems, a particular
   café's setup) cannot be answered from this file: direct the person to
